@@ -1,0 +1,35 @@
+[project]
+name = "project"
+description = "Python project environment"
+version = "1.0.0"
+requires-python = ">=3.10"
+dynamic = [
+  "dependencies",
+  "optional-dependencies",
+]
+
+[project.scripts]
+manage = "cli.main:main"
+
+[build-system]
+requires = [
+  "setuptools",
+]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+dependencies = { file = [
+  "requirements.txt",
+] }
+optional-dependencies = { dev = { file = [
+  "requirements-dev.txt",
+] } }
+
+# See: https://docs.pytest.org/en/stable/reference/customize.html#pyproject-toml
+[tool.pytest.ini_options]
+testpaths = [
+  "test",
+]
+
+[tool.coverage.run]
+data_file = ".venv/.coverage"

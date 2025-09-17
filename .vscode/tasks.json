@@ -1,0 +1,87 @@
+{
+	// See https://go.microsoft.com/fwlink/?LinkId=733558
+	// for the documentation about the tasks.json format
+	"version": "2.0.0",
+
+	// Defaults for all tasks
+	"options": {
+		"cwd": "${workspaceFolder}"
+	},
+	"presentation": {
+		"clear": true,
+		"echo": true,
+		"focus": true,
+		"panel": "shared",
+		"reveal": "always",
+		"showReuseMessage": true
+	},
+	"command": "script/py.sh",
+	"type": "shell",
+	"problemMatcher": ["$python"],
+	// ------------------------------------------------
+	"tasks": [
+		{
+			"hide": false,
+			"label": "Project | Run Pytest",
+			"icon": { "id": "beaker", "color": "terminal.ansiGreen" },
+			"args": [
+				"-vC",
+				"${workspaceFolder}/app",
+				"--",
+				"-m",
+				"pytest",
+				"--cov=test",
+				"--cov=project",
+				"--cov-report=lcov:${workspaceFolder}/script/.venv/lcov.info",
+				"--cov-report=term",
+				"--no-cov-on-fail",
+				"-n",
+				"auto",
+				"--dist",
+				"worksteal"
+			],
+			"group": {
+				"kind": "test",
+				"isDefault": true
+			},
+			"presentation": {
+				"panel": "dedicated",
+				"showReuseMessage": false
+			}
+		},
+		{
+			"label": "Project | Run CLI",
+			"icon": { "id": "terminal" },
+			"args": ["-C", "${workspaceFolder}/app", "--", "-m", "cli"]
+		},
+		{
+			"label": "Project | Run CLI: help",
+			"icon": { "id": "terminal" },
+			"args": ["-C", "${workspaceFolder}/app", "--", "-m", "cli", "--help"]
+		},
+		{
+			"label": "Project | Python shell",
+			"icon": { "id": "python" },
+			"args": ["-C", "${workspaceFolder}/app"],
+			"presentation": { "group": "pyshell" }
+		},
+		{
+			"label": "Project | Python shell: refresh",
+			"icon": { "id": "python" },
+			"args": ["-C", "${workspaceFolder}/app", "-vrs", "--", "exit"],
+			"presentation": { "group": "pyshell" }
+		},
+		{
+			"label": "Project | Python shell: rebuild",
+			"icon": { "id": "python" },
+			"args": ["-C", "${workspaceFolder}/app", "-vrrs", "--", "exit"],
+			"presentation": { "group": "pyshell" }
+		},
+		{
+			"label": "Project | Environment Shell",
+			"icon": { "id": "python" },
+			"args": ["-C", "${workspaceFolder}/app", "-s"],
+			"presentation": { "group": "pyshell" }
+		}
+	]
+}

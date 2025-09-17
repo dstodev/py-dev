@@ -1,0 +1,32 @@
+{
+	// Use IntelliSense to learn about possible attributes.
+	// Hover to view descriptions of existing attributes.
+	// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Debug: Run Pytest",
+			"type": "debugpy",
+			"request": "launch",
+			"module": "pytest",
+			"cwd": "${workspaceFolder}",
+			"args": [ ],
+		},
+		{
+			"name": "Debug: Run CLI",
+			"type": "debugpy",
+			"request": "launch",
+			"module": "cli",
+			"cwd": "${workspaceFolder}",
+			"args": "${input:argstr}"
+		}
+	],
+	"inputs": [
+		{
+			"id": "argstr",
+			"type": "promptString",
+			"description": "Arguments to pass to the CLI",
+			"default": "--help"
+		}
+	]
+}

@@ -1,0 +1,14 @@
+/.vscode/settings.json
+
+/test.sh
+
+/temp*
+/tmp*
+secret
+
+__pycache__/
+.coverage
+.pytest_cache/
+.venv
+*.egg-info
+*.pyc
