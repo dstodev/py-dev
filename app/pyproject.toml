@@ -9,7 +9,7 @@ dynamic = [
 ]
 
 [project.scripts]
-manage = "cli.main:main"
+cli = "cli.main:main"
 
 [build-system]
 requires = [

@@ -112,14 +112,17 @@ source "$source_dir/script/util.sh"
 source_dir="$(readlink -f -- "$this_dir/..")"
 date_file="$venv_dir/init-date.txt"
 
-# If any requirements*.txt file is newer than $date_file, refresh
+# If any project metadata file is newer than $date_file, refresh
 if [ "$refresh" -eq 0 ] && [ -f "$venv_dir/bin/activate" ]; then
 	while read -r reqfile; do
 		if [ "$reqfile" -nt "$venv_dir/bin/activate" ]; then
 			verbose "-- Detected requirements update: $reqfile"
 			refresh=1
 		fi
-	done < <(find "$source_dir" -type f -name 'requirements*.txt')
+	done < <(
+		find "$source_dir" -type f -name 'pyproject.toml'
+		find "$source_dir" -type f -name 'requirements*.txt'
+	)
 fi
 
 fv="$(flag_verbose)" # flag_verbose() from util.sh
